@@ -1,5 +1,14 @@
 # Activity Log
 
+### [2026-12-06] [Vero + Reno / Align Rapor link policy & arsc-test Stage 7R]
+- **Goal**: Align Leaderboard Rapor linking policy with Halo PSDM (published & is_active = true only) and verify full Stage 7R cycle on 1:1 rsc-test staging.
+- **Actions**:
+  - Updated src/lib/actions/raporIdentity.ts, contracts/rapor-leaderboard.v1.json, scripts/verify-rapor-contract.mjs, and 	ests/actions/rapor_link.test.ts to require active published Rapor releases (equiresActiveRelease: true).
+  - Verified full Stage 7R lifecycle (preflight -> pply -> erify -> ollback -> e-apply -> erify: 35 checks, 0 FAIL) and get_leaderboard_reference_members() (111 RTP_2026 members) on rsc-test.
+- **Verification**: 
+pm run test:ci (36/36 unit + 5/5 sync + contract), 	sc --noEmit, 
+ext build --webpack (7/7 pages).
+
 ### [2026-09-16 18:05] [Claude / Staff DevOps]
 - **Goal**: Restore the `Quality gate` workflow without weakening the audit, lint, test, or build steps.
 - **Diagnosis**: Run `35085130024` (`quality` job) failed at `npm audit --audit-level=high` (Security & Dependency Audit): `next@16.2.12` (critical GHSA-p293-qw3h-jr36, GHSA-2xp9-vwfh-vxw4), `sharp@0.35.3` (high GHSA-rgj7-g3m4-5g8c), `js-yaml@4.3.1` (high GHSA-2883-xcg3-v3hh, via `eslint`).
